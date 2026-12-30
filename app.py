@@ -7,13 +7,20 @@ from database import (
     register_participant, start_learning_session, complete_learning_session,
     get_participant, get_participant_context, save_ui_selection
 )
+import os
+from dotenv import load_dotenv
 from algorithms.linucb import LinUCB
 from algorithms.linear_thompson import LinearThompsonSampling
 import json
 from threading import RLock
 
+load_dotenv()
+
 app = Flask(__name__)
-app.secret_key = "adaptlearn-development-secret-key"
+app.secret_key = os.getenv("SECRET_KEY")
+
+if not app.secret_key:
+    raise RuntimeError("SECRET_KEY is not configured.")
 # Available adaptive UI variants
 UI_VARIANTS = [
     "hint",
@@ -634,4 +641,4 @@ def final_quiz():
     )
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
