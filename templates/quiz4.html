@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 4 Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="lesson-container">
+
+    <h1>Session 4 Assessment</h1>
+    <p>Answer all five questions based on the learning material.</p>
+
+    <form action="{{ url_for('quiz_four') }}" method="POST">
+
+        <h3>1. What is the main purpose of a cryptographic hash function?</h3>
+        <label class="quiz-option">
+            <input type="radio" name="q1" value="a" required>
+            <span>To encrypt data using a secret key</span>
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="q1" value="b">
+            <span>To convert arbitrary-length input into a fixed-length digest</span>
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="q1" value="c">
+            <span>To compress files into smaller sizes</span>
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="q1" value="d">
+            <span>To generate public and private keys</span>
+        </label>
+
+        <hr>
+
+        <h3>2. Which property means that a small change in the input produces a significantly different hash output?</h3>
+        <label class="quiz-option">
+            <input type="radio" name="q2" value="a" required>
+            <span>Collision resistance</span>
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="q2" value="b">
+            <span>Pre-image resistance</span>
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="q2" value="c">
+            <span>Avalanche effect</span>
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="q2" value="d">
+            <span>Data compression</span>
+        </label>
+
+        <hr>
+
+        <h3>3. What is the output digest size of SHA-256?</h3>
+        <label class="quiz-option">
+            <input type="radio" name="q3" value="a" required>
+            <span>128 bits</span>
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="q3" value="b">
+            <span>160 bits</span>
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="q3" value="c">
+            <span>512 bits</span>
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="q3" value="d">
+            <span>256 bits</span>
+        </label>
+
+        <hr>
+
+        <h3>4. What is the single top-level hash value in a Merkle Tree called?</h3>
+        <label class="quiz-option">
+            <input type="radio" name="q4" value="a" required>
+            <span>Leaf Node</span>
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="q4" value="b">
+            <span>Merkle Root</span>
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="q4" value="c">
+            <span>Parent Block</span>
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="q4" value="d">
+            <span>Hash Key</span>
+        </label>
+
+        <hr>
+
+        <h3>5. What is the main characteristic of a Distributed Hash Table (DHT)?</h3>
+        <label class="quiz-option">
+            <input type="radio" name="q5" value="a" required>
+            <span>It stores all data in a single central server</span>
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="q5" value="b">
+            <span>It distributes data across multiple nodes in a network</span>
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="q5" value="c">
+            <span>It is used only for encrypting messages</span>
+        </label>
+        <label class="quiz-option">
+            <input type="radio" name="q5" value="d">
+            <span>It generates digital signatures</span>
+        </label>
+
+        <br>
+
+        <button type="submit">Submit Assessment</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

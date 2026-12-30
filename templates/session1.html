@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdaptLearn - Session 1</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container lesson-container variant-{{ ui_variant|default('concise') }}">
+
+    <p>SESSION 1 OF 4</p>
+
+    <h1>Introduction to Cryptography</h1>
+
+    <p>
+        In this session, you will learn the fundamentals of cryptography,
+        symmetric encryption and the Advanced Encryption Standard (AES).
+    </p>
+
+    <div class="variant-hint">
+        <h3>Learning Roadmap</h3>
+        <ul>
+            <li>Understand why cryptography is needed.</li>
+            <li>Remember the important security services.</li>
+            <li>Understand how symmetric encryption works.</li>
+            <li>Focus on AES features, key sizes and rounds.</li>
+        </ul>
+        <strong>Study tip:</strong> Pay special attention to the difference
+        between encryption and decryption.
+    </div>
+
+    <div class="variant-example">
+        <h3>Let's Begin with a Real-Life Situation</h3>
+        Imagine sending your password to a website. You would not want
+        someone intercepting the communication and reading it.
+        Cryptography helps protect such information.
+        <p><strong>In this lesson:</strong> We will understand the techniques
+        that make this protection possible.</p>
+    </div>
+
+    <div class="variant-challenge">
+        <h3>Opening Challenge</h3>
+        Imagine that two people communicate over a public network.
+        Anyone may be able to intercept their messages.
+        <p><strong>Think:</strong> How can they communicate without allowing
+        an unauthorized person to understand their messages?</p>
+    </div>
+
+    <hr>
+
+    <h2>1. Introduction to Cryptography</h2>
+
+    <p>
+        Cryptography is the science of making information secure
+        in the presence of adversaries.
+    </p>
+
+    <p>
+        It protects information by converting readable data into
+        an unreadable form so that unauthorized people cannot
+        understand it.
+    </p>
+
+    <div class="variant-hint">
+        <strong>Remember:</strong> The main purpose of cryptography
+        is to protect information from unauthorized access or misuse.
+    </div>
+
+    <div class="variant-example">
+        <strong>Example:</strong>
+        Suppose Alice sends the message "HELLO" to Bob.
+        Encryption converts the readable message into ciphertext.
+        Bob uses the appropriate key to recover the original message.
+    </div>
+
+    <div class="variant-challenge">
+        <strong>Think critically:</strong>
+        If a message is converted into ciphertext but an unauthorized
+        person can still decrypt it, has cryptography successfully
+        protected the message? Why?
+    </div>
+
+    <h3>Important Terminologies</h3>
+
+    <ul>
+        <li><strong>Plaintext:</strong> The original readable message.</li>
+        <li><strong>Encryption:</strong> The process of converting plaintext into ciphertext.</li>
+        <li><strong>Ciphertext:</strong> The encrypted, unreadable message.</li>
+        <li><strong>Decryption:</strong> The process of converting ciphertext back into plaintext.</li>
+        <li><strong>Cipher:</strong> An algorithm used for encryption and decryption.</li>
+        <li><strong>Key:</strong> Information used by a cryptographic algorithm to encrypt or decrypt data.</li>
+    </ul>
+
+    <div class="variant-hint">
+        <strong>Memory Tip:</strong>
+        Plaintext = Original message<br>
+        Encryption = Locking the message<br>
+        Ciphertext = Protected message<br>
+        Decryption = Recovering the message
+    </div>
+
+    <div class="variant-example">
+        <strong>Worked Example:</strong>
+        <ol>
+            <li>Original message: HELLO</li>
+            <li>Encryption: Apply a cryptographic algorithm and key.</li>
+            <li>Encrypted message: Ciphertext.</li>
+            <li>Decryption: Use the appropriate key to recover HELLO.</li>
+        </ol>
+    </div>
+
+    <div class="variant-challenge">
+        <strong>Quick Challenge:</strong>
+        A user receives an encrypted message and converts it back
+        into readable text.Which cryptographic operation has been performed?
+</div>
+
+<h3>Basic Encryption and Decryption Process</h3>
+
+<div class="concept-box">
+    <p><strong>Plaintext → Encryption → Ciphertext</strong></p>
+    <p><strong>Ciphertext → Decryption → Plaintext</strong></p>
+</div>
+
+<hr>
+
+<h2>2. Services Provided by Cryptography</h2>
+
+<h3>Confidentiality</h3>
+<p>
+    Ensures that information is available only to authorized entities.
+</p>
+
+<h3>Integrity</h3>
+<p>
+    Ensures that information is modified only by authorized entities.
+</p>
+
+<h3>Authentication</h3>
+<p>
+    Provides assurance about the identity of an entity or the validity
+    of a message.
+</p>
+
+<h3>Non-repudiation</h3>
+<p>
+    Ensures that an entity cannot deny a previous commitment or action
+    when evidence is available.
+</p>
+
+<h3>Accountability</h3>
+<p>
+    Ensures that actions affecting security can be traced back to
+    the responsible party.
+</p>
+
+<div class="variant-hint">
+    <strong>Important Exam Tip:</strong>
+    Learn the five services separately. Confidentiality, integrity
+    and authentication are particularly important concepts.
+</div>
+
+<div class="variant-example">
+    <h3>Everyday Examples</h3>
+    <ul>
+        <li><strong>Confidentiality:</strong> Only the intended receiver can read a protected message.</li>
+        <li><strong>Integrity:</strong> Detecting whether a message has been modified.</li>
+        <li><strong>Authentication:</strong> Verifying the identity of a website.</li>
+        <li><strong>Non-repudiation:</strong> Providing evidence that a person digitally signed a document.</li>
+        <li><strong>Accountability:</strong> Tracking which user performed an action in a system.</li>
+    </ul>
+</div>
+
+<div class="variant-challenge">
+    <h3>Apply Your Knowledge</h3>
+    A company wants to ensure that:
+    <ol>
+        <li>Only authorized employees can read confidential files.</li>
+        <li>Unauthorized changes to files can be detected.</li>
+        <li>The identity of a communicating user can be verified.</li>
+    </ol>
+    Identify the cryptographic security service relevant to each requirement.
+</div>
+
+<hr>
+
+<h2>3. Symmetric Cryptography</h2>
+
+<p>
+    Symmetric cryptography is a type of cryptography in which the
+    same key is used for both encryption and decryption.
+</p>
+
+<p>It is also known as:</p>
+
+<ul>
+    <li>Shared-key cryptography</li>
+    <li>Secret-key cryptography</li>
+</ul>
+
+<div class="variant-hint">
+    <strong>Key Point:</strong>
+    Symmetric encryption uses ONE shared secret key for both
+    encryption and decryption.
+</div>
+
+<div class="variant-example">
+    <h3>Practical Example</h3>
+    Alice and Bob share the same secret key.
+    <ul>
+        <li>Alice uses the key to encrypt a message.</li>
+        <li>Bob uses the same key to decrypt the message.</li>
+    </ul>
+    Both parties must keep the shared key secret.
+</div>
+
+<div class="variant-challenge">
+    <strong>Think:</strong>
+    If Alice and Bob use the same key, what could happen if an
+    unauthorized person obtains that key?
+</div>
+
+<h3>Types of Keys</h3>
+
+<ul>
+    <li>
+        <strong>Ephemeral Key:</strong>
+        A temporary key intended to be used for a short period,
+        such as during a single communication session.
+    </li>
+
+    <li>
+        <strong>Static Key:</strong>
+        A key intended for long-term usage.
+    </li>
+
+    <li>
+        <strong>Master Key:</strong>
+        A key used for the protection, encryption, decryption
+        and generation of other keys.
+    </li>
+</ul>
+
+<div class="variant-hint">
+    <strong>Remember the Difference:</strong>
+    <ul>
+        <li>Ephemeral = Temporary</li>
+        <li>Static = Long-term</li>
+        <li>Master = Used to protect or generate other keys</li>
+    </ul>
+</div>
+
+<div class="variant-example">
+    <strong>Example:</strong>
+    A temporary key generated for one communication session
+    illustrates an ephemeral key. A key retained for long-term
+    use illustrates a static key.
+</div>
+
+<div class="variant-challenge">
+    <strong>Application Question:</strong>
+    A system generates a new secret key whenever a communication
+    session begins and discards it afterwards. Which type of key
+    does this describe?
+</div>
+
+<p><strong>Examples:</strong> DES and AES.</p>
+
+<hr>
+
+<h2>4. Advanced Encryption Standard (AES)</h2>
+
+<p>
+    AES is a symmetric encryption algorithm invented by
+    cryptographers Joan Daemen and Vincent Rijmen.
+</p>
+
+<h3>Important Features of AES</h3>
+
+<ul>
+    <li>It is a symmetric encryption algorithm.</li>
+    <li>It uses the same key for encryption and decryption.</li>
+    <li>It processes plaintext in blocks of 128 bits (16 bytes).</li>
+    <li>It supports key sizes of 128, 192 and 256 bits.</li>
+</ul>
+
+<div class="variant-hint">
+    <strong>Remember These Three AES Facts:</strong>
+    <ul>
+        <li>Block size = 128 bits</li>
+        <li>Key sizes = 128, 192 and 256 bits</li>
+        <li>Number of rounds depends on the key size.</li>
+    </ul>
+</div>
+
+<div class="variant-example">
+    <h3>Understanding AES Block Size</h3>
+    AES always processes data in blocks of 128 bits.
+    This is equal to 16 bytes.
+    <p>Changing the AES key size does not change its block size.</p>
+</div>
+
+<div class="variant-challenge">
+    <strong>Think Carefully:</strong>
+    If AES-256 uses a larger key than AES-128, does it also
+    process a larger block of plaintext? Explain your answer.
+</div>
+
+<h3>AES Key Sizes and Number of Rounds</h3>
+
+<table>
+    <tr>
+        <th>Key Size</th>
+        <th>Number of Rounds</th>
+    </tr>
+    <tr>
+        <td>128 bits</td>
+        <td>10</td>
+    </tr>
+    <tr>
+        <td>192 bits</td>
+        <td>12</td>
+    </tr>
+    <tr>
+        <td>256 bits</td>
+        <td>14</td>
+    </tr>
+</table>
+
+<div class="variant-hint">
+    <strong>Memory Trick:</strong>
+    128 → 10 rounds<br>
+    192 → 12 rounds<br>
+    256 → 14 rounds
+</div>
+
+<div class="variant-example">
+    <strong>Worked Example:</strong>
+    If an AES algorithm uses a 192-bit key:
+    <ul>
+        <li>Key size = 192 bits</li>
+        <li>Block size = 128 bits</li>
+        <li>Number of rounds = 12</li>
+    </ul>
+</div>
+
+<div class="variant-challenge">
+    <strong>Test Yourself:</strong>
+    An encryption system uses AES with a 256-bit key.
+    <ol>
+        <li>How many rounds does it perform?</li>
+        <li>What is its block size?</li>
+    </ol>
+    Try answering without referring to the table.
+</div>
+
+<h3>Steps in AES Encryption</h3>
+
+<ol>
+    <li>Initial AddRoundKey</li>
+    <li>SubBytes</li>
+    <li>ShiftRows</li>
+    <li>MixColumns</li>
+    <li>AddRoundKey</li>
+</ol>
+
+<p>
+    The main AES round consists of SubBytes, ShiftRows,
+    MixColumns and AddRoundKey.
+</p>
+
+<p>
+    In the final round, MixColumns is omitted.
+</p>
+
+<div class="variant-hint">
+    <strong>Important Exam Point:</strong>
+    The final AES round does not include MixColumns.
+    Remember this difference when studying the AES rounds.
+</div>
+
+<div class="variant-example">
+    <h3>Understanding the Final Round</h3>
+    During a normal AES round, the operations include:
+    <ul>
+        <li>SubBytes</li>
+        <li>ShiftRows</li>
+        <li>MixColumns</li>
+        <li>AddRoundKey</li>
+    </ul>
+    In the final round, MixColumns is skipped.
+</div>
+
+<div class="variant-challenge">
+    <strong>Reasoning Question:</strong>
+    A student writes that all four AES operations are performed
+    in every round, including the final round.
+    Is the statement correct? Identify the mistake.
+</div>
+
+<div class="concept-box">
+    <strong>Session Summary:</strong>
+    AES is symmetric, uses a 128-bit block size and supports
+    three key sizes: 128, 192 and 256 bits.
+    AES-128 uses 10 rounds, AES-192 uses 12 rounds
+    and AES-256 uses 14 rounds.
+</div>
+
+<hr>
+
+<h2>Session 1 Completed?</h2>
+
+<p>
+    Review the concepts before proceeding to the assessment.
+    You will answer five multiple-choice questions.
+</p>
+
+<button onclick="window.location.href='/quiz/1'">
+    Start Assessment
+</button>
+
+</div>
+
+</body>
+</html>

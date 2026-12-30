@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 4 - Hash Functions and Applications</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container lesson-container variant-{{ ui_variant|default('concise') }}">
+
+    <h1>Session 4: SHA-256, Merkle Trees and Distributed Hash Tables</h1>
+
+    <p>
+        In this session, we will learn about cryptographic hash functions,
+        the SHA-256 algorithm and their applications in blockchain technology.
+    </p>
+
+    <hr>
+
+    <h2>1. What are Cryptographic Hash Functions?</h2>
+
+    <div class="concept-box">
+        <p>
+            Hash functions are used to create fixed-length digests
+            of arbitrarily long input strings.
+        </p>
+        <p>
+            They are keyless cryptographic primitives and provide
+            data integrity services.
+        </p>
+    </div>
+
+    <div class="variant-hint">
+        <strong>Learning Hint:</strong>
+        Remember that a hash function accepts an input of arbitrary
+        length and produces a fixed-length output called a hash value
+        or message digest.
+    </div>
+
+    <div class="variant-example">
+        <strong>Simple Example:</strong>
+        Think of a hash function as a machine. You can give it a
+        short message or a very long message, but it always produces
+        an output of a fixed length for a particular hash algorithm.
+    </div>
+
+    <div class="variant-challenge">
+        <strong>Think about it:</strong>
+        If two messages have different lengths, can their hash
+        outputs still have the same length?
+    </div>
+
+    <h3>Examples of Hash Function Families</h3>
+
+    <ul>
+        <li>MD</li>
+        <li>SHA-1</li>
+        <li>SHA-2</li>
+        <li>SHA-3</li>
+        <li>Whirlpool</li>
+    </ul>
+
+    <h2>2. Properties of Cryptographic Hash Functions</h2>
+
+    <h3>A. Practical Properties</h3>
+
+    <div class="concept-box">
+        <h3>Compression of Arbitrary Messages into Fixed-Length Digests</h3>
+        <p>
+            A hash function accepts an input message of any length
+            and produces a fixed-length output called a hash value
+            or message digest.
+        </p>
+    </div>
+
+    <h3>B. Security Properties</h3>
+
+    <div class="concept-box">
+
+        <h3>1. Pre-image Resistance (One-way Property)</h3>
+        <p>
+            Given a hash value, it should be computationally
+            infeasible to find an input message that produces it.
+        </p>
+
+        <h3>2. Second Pre-image Resistance (Weak Collision Resistance)</h3>
+        <p>
+            Given an input message x and its hash h(x), it should
+            be computationally infeasible to find another message
+            m, where m is different from x, such that h(m) = h(x).
+        </p>
+
+        <h3>3. Collision Resistance (Strong Collision Resistance)</h3>
+    <p>
+        It should be computationally infeasible to find two
+        different input messages that produce the same hash value.
+    </p>
+
+</div>
+
+<div class="variant-hint">
+    <strong>Exam Tip:</strong>
+    Learn the three security properties separately:
+    Pre-image resistance, Second Pre-image resistance and
+    Collision resistance.
+</div>
+
+<div class="variant-example">
+    <strong>Understand the difference:</strong>
+    Pre-image resistance starts with a hash and asks you to
+    find an input. Second pre-image resistance starts with
+    an existing input. Collision resistance asks you to find
+    any two different inputs with the same hash.
+</div>
+
+<div class="variant-challenge">
+    <strong>Quick Challenge:</strong>
+    Which property makes it difficult to find any two
+    different messages that produce the same hash value?
+</div>
+
+<h2>3. Avalanche Effect</h2>
+
+<div class="concept-box">
+    <p>
+        The avalanche effect means that a small change in the
+        input message, even a single character, produces a
+        significantly different hash output.
+    </p>
+</div>
+
+<div class="variant-hint">
+    <strong>Remember:</strong>
+    A small change in the input should cause a significant
+    change in the hash output.
+</div>
+
+<div class="variant-example">
+    <strong>Illustration:</strong>
+    Consider two messages that differ by only one character.
+    A good cryptographic hash function should produce
+    significantly different hash outputs for them.
+</div>
+
+<div class="variant-challenge">
+    <strong>Think about it:</strong>
+    What would happen to the hash output if even one character
+    in the original message were changed?
+</div>
+
+<h2>4. Secure Hash Algorithm – SHA-256</h2>
+
+<div class="concept-box">
+    <p>
+        SHA-256 belongs to the SHA-2 family of hash algorithms.
+        It is widely used in blockchain technology, including Bitcoin.
+    </p>
+</div>
+
+<h3>Important Features of SHA-256</h3>
+
+<ul>
+    <li>Maximum input message size: 2<sup>64</sup> - 1 bits.</li>
+    <li>Block size: 512 bits.</li>
+    <li>Word size: 32 bits.</li>
+    <li>Output digest size: 256 bits.</li>
+    <li>Uses 64 rounds to process each message block.</li>
+    <li>Uses eight working variables.</li>
+</ul>
+
+<div class="variant-hint">
+    <strong>Important Numbers to Memorise:</strong>
+    512-bit block size, 32-bit word size, 256-bit output,
+    64 rounds and eight working variables.
+</div>
+
+<div class="variant-example">
+    <strong>Example:</strong>
+    SHA-256 always produces a 256-bit digest, regardless of
+    whether the input message is short or long.
+</div>
+
+<div class="variant-challenge">
+    <strong>Test Yourself:</strong>
+    How many rounds are performed for each message block
+    in SHA-256? How many working variables are used?
+</div>
+
+<h2>5. Design of SHA-256</h2>
+
+<p>
+    The SHA-256 algorithm processes the input message through
+    preprocessing and hash-computing stages.
+</p>
+
+<h3>Pre-processing</h3>
+
+<ol>
+    <li>
+        <strong>Padding:</strong> Padding is added to the message
+        so that its length can be adjusted to the required block format.
+    </li>
+
+    <li>
+        <strong>Parsing:</strong> The message and its padding are
+        divided into equal blocks of 512 bits.
+    </li>
+
+    <li>
+        <strong>Initializing the buffers:</strong> The initial hash
+        value consists of eight 32-bit words. These values are
+        obtained using the first 32 bits of the fractional parts
+        of the square roots of the first eight prime numbers.
+    </li>
+</ol>
+
+<h3>Hash Computing</h3>
+
+<ol start="4">
+    <li>
+        Each message block is processed using 64 rounds.
+    </li>
+
+    <li>
+        The message schedule is prepared.
+    </li>
+
+    <li>
+        Eight working variables are initialized.
+    </li>
+
+    <li>
+        The compression function runs for 64 rounds.
+    </li>
+
+    <li>
+        Intermediate hash values are calculated and combined.
+        After all message blocks are processed, the final hash
+        is produced by concatenating the intermediate hash values.
+    </li>
+</ol>
+
+<div class="concept-box">
+    <h3>Important SHA-256 Concepts</h3>
+    <ul>
+        <li>Eight working variables: a, b, c, d, e, f, g and h.</li>
+        <li>Majority (Maj) and Choose (Ch) functions are applied bitwise.</li>
+        <li>Bitwise rotations are performed.</li>
+        <li>Round constants and message schedule words are used in processing.</li>
+    </ul>
+</div>
+
+<div class="variant-hint">
+    <strong>Study Tip:</strong>
+    Understand the two main stages: Pre-processing and
+    Hash Computing. Remember the order of the listed steps.
+</div>
+
+<div class="variant-example">
+    <strong>Process Flow:</strong>
+    Input Message → Padding → Parsing into 512-bit blocks →
+    Initialization → 64 Rounds → Intermediate Hash Values →
+    Final Hash.
+</div>
+
+<div class="variant-challenge">
+    <strong>Quick Challenge:</strong>
+    Which stage divides the padded message into 512-bit blocks:
+    Padding or Parsing?
+</div>
+
+<h2>6. Applications of Cryptographic Hash Functions</h2>
+
+<ul>
+    <li>
+        <strong>Merkle Trees:</strong> Used for efficient and secure
+        verification of large amounts of data.
+    </li>
+
+    <li>
+        <strong>Proof of Work:</strong> Used in cryptographic puzzles.
+        Bitcoin uses SHA-256 in its Proof of Work mechanism.
+    </li>
+
+    <li>
+        <strong>Blockchain Addresses:</strong> Hash functions are
+        involved in generating blockchain addresses.
+    </li>
+
+    <li>
+        <strong>Digital Signatures:</strong> Hash values or message
+        digests are used in digital signature processes.
+    </li>
+</ul>
+
+<div class="variant-hint">
+    <strong>Remember:</strong>
+    Hash functions are important in Merkle Trees, Proof of Work,
+    blockchain addresses and digital signatures.
+</div>
+
+<div class="variant-example">
+    <strong>Blockchain Connection:</strong>
+    In Bitcoin, SHA-256 is used in the Proof of Work mechanism.
+    Hash functions also help verify data integrity in Merkle Trees.
+</div>
+
+<div class="variant-challenge">
+    <strong>Apply Your Knowledge:</strong>
+    Which hash function application helps verify the integrity
+    of a large collection of data efficiently?
+</div>
+
+<h2>7. Merkle Trees</h2>
+
+<div class="concept-box">
+    <p>
+        The concept of Merkle Trees was introduced by Ralph Merkle.
+    </p>
+
+    <p>
+        A Merkle Tree is a binary tree that enables secure and
+        efficient verification of large datasets.
+    </p>
+</div>
+
+<h3>Structure of a Merkle Tree</h3>
+
+<ul>
+    <li>
+        The input data is first placed at the leaf nodes
+        (nodes without children).
+    </li>
+
+    <li>
+        Pairs of child-node values are hashed together.
+    </li>
+
+    <li>
+        The resulting hash values become parent nodes.
+    </li>
+
+    <li>
+        This process continues until a single hash value,
+        called the Merkle Root, is obtained.
+    </li>
+</ul>
+
+<h3>Advantages of Merkle Trees</h3>
+
+<ul>
+    <li>
+        Helps verify the integrity of an entire dataset
+        by checking the Merkle Root.
+    </li>
+
+    <li>
+        Any change in the underlying data changes the
+        corresponding hashes and ultimately the Merkle Root.
+    </li>
+
+    <li>
+        Only fixed-length hash values need to be stored
+        for verification instead of repeatedly storing large data.
+    </li>
+
+    <li>
+        Provides storage and bandwidth efficiency.
+    </li>
+</ul>
+
+<div class="variant-hint">
+    <strong>Exam Tip:</strong>
+    The single hash value at the top of a Merkle Tree is
+    called the Merkle Root.
+</div>
+
+<div class="variant-example">
+    <strong>Understand the Structure:</strong>
+    Data blocks → Leaf hashes → Parent hashes →
+    Merkle Root. The process continues until only one
+    top-level hash remains.
+</div>
+
+<div class="variant-challenge">
+    <strong>Think about it:</strong>
+    If one data block is modified, what happens to its
+    corresponding hash and the Merkle Root?
+</div>
+
+<h2>8. Distributed Hash Tables (DHT)</h2>
+
+<div class="concept-box">
+    <p>
+        A Distributed Hash Table is a type of distributed system
+        that provides a lookup service similar to a traditional
+        hash table.
+    </p>
+
+    <p>
+        Unlike a traditional hash table, where data is stored
+        in a single table, a DHT distributes data across
+        multiple nodes in a network.
+    </p>
+</div>
+
+<h3>How DHT Works</h3>
+
+<ol>
+    <li>
+        Each node is responsible for storing and managing
+        a portion of the data.
+    </li>
+
+    <li>
+        A client sends a request to store or retrieve data.
+    </li>
+
+    <li>
+        The request is forwarded to the appropriate node
+        based on the data key.
+    </li>
+
+    <li>
+        The responsible node stores or retrieves the data
+        and responds to the request.
+    </li>
+</ol>
+
+<h3>Applications of DHT</h3>
+
+<ul>
+    <li>Peer-to-peer (P2P) networks.</li>
+    <li>Distributed databases.</li>
+    <li>Distributed file systems.</li>
+</ul>
+
+<div class="variant-hint">
+    <strong>Remember:</strong>
+    A DHT distributes data across multiple nodes rather than
+    storing everything in one central table.
+</div>
+
+<div class="variant-example">
+    <strong>Simple Example:</strong>
+    Imagine a network with several computers. Each computer
+    stores part of the data. When a client requests a particular
+    item, the request is routed to the node responsible for
+    that item's key.
+</div>
+
+<div class="variant-challenge">
+    <strong>Quick Challenge:</strong>
+    What determines which node should handle a data request
+    in a Distributed Hash Table?
+</div>
+
+<h2>9. Quick Revision</h2>
+
+<div class="concept-box">
+    <ul>
+        <li>Hash functions convert arbitrary-length inputs into fixed-length digests.</li>
+        <li>Hash functions provide data integrity.</li>
+        <li>Pre-image resistance, second pre-image resistance and collision resistance are important security properties.</li>
+        <li>The avalanche effect produces a significantly different hash for a small input change.</li>
+        <li>SHA-256 produces a 256-bit digest and processes 512-bit blocks.</li>
+        <li>Each SHA-256 message block undergoes 64 rounds.</li>
+        <li>A Merkle Tree produces a single top-level hash called the Merkle Root.</li>
+        <li>A DHT distributes data across multiple network nodes.</li>
+    </ul>
+</div>
+
+<hr>
+
+<p>
+    You have completed the learning material for Session 4.
+    Proceed to the assessment to check your understanding.
+</p>
+
+<a href="{{ url_for('quiz_four') }}">
+    <button type="button">Proceed to Session 4 Assessment</button>
+</a>
+
+</div>
+
+</body>
+</html>

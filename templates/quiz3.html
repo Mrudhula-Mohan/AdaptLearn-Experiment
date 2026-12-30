@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 3 Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="lesson-container">
+
+    <h1>Session 3 Assessment</h1>
+    <p>Answer all five questions based on the learning material.</p>
+
+    <form method="POST" action="{{ url_for('quiz_three') }}">
+
+        <h3>1. What does ECC stand for?</h3>
+
+        <label class="quiz-option">
+            <input type="radio" name="q1" value="a" required>
+            <span>Electronic Code Cryptography</span>
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q1" value="b">
+            <span>Elliptic Curve Cryptography</span>
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q1" value="c">
+            <span>Enhanced Computer Cryptography</span>
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q1" value="d">
+            <span>Electronic Certificate Cryptography</span>
+        </label>
+
+
+        <h3>2. Which mathematical problem provides the security foundation of ECC?</h3>
+
+        <label class="quiz-option">
+            <input type="radio" name="q2" value="a" required>
+            <span>Integer Factorization Problem</span>
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q2" value="b">
+            <span>Knapsack Problem</span>
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q2" value="c">
+            <span>Elliptic Curve Discrete Logarithm Problem</span>
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q2" value="d">
+            <span>Sorting Problem</span>
+        </label>
+
+
+        <h3>3. In ECC, what does scalar multiplication Q = kP represent?</h3>
+
+        <label class="quiz-option">
+            <input type="radio" name="q3" value="a" required>
+            <span>Adding a point P to itself k times</span>
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q3" value="b">
+            <span>Dividing two points</span>
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q3" value="c">
+            <span>Encrypting a message using RSA</span>
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q3" value="d">
+            <span>Generating a hash value</span>
+        </label>
+
+
+        <h3>4. Which key is used by the sender to generate a digital signature?</h3>
+
+        <label class="quiz-option">
+            <input type="radio" name="q4" value="a" required>
+            <span>Receiver's public key</span>
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q4" value="b">
+            <span>Receiver's private key</span>
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q4" value="c">
+            <span>Sender's public key</span>
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q4" value="d">
+            <span>Sender's private key</span>
+        </label>
+
+
+        <h3>5. Which of the following is NOT a service provided by digital signatures?</h3>
+
+        <label class="quiz-option">
+            <input type="radio" name="q5" value="a" required>
+            <span>Authentication</span>
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q5" value="b">
+            <span>Integrity</span>
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q5" value="c">
+            <span>Non-repudiation</span>
+        </label>
+
+        <label class="quiz-option">
+            <input type="radio" name="q5" value="d">
+            <span>Confidentiality</span>
+        </label>
+
+
+        <br>
+
+        <button type="submit">Submit Assessment</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

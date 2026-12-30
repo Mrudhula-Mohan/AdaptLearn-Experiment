@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Assessment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="lesson-container">
+
+    <h1>Final Assessment</h1>
+
+    <p>
+        This assessment covers all four learning sessions.
+        Answer all 15 questions.
+    </p>
+
+    <form action="{{ url_for('final_quiz') }}" method="POST">
+
+        <h2>Section 1: Cryptography and AES</h2>
+
+        <h3>1. What is the primary purpose of cryptography?</h3>
+        <label class="quiz-option"><input type="radio" name="q1" value="a" required><span>Increasing data storage capacity</span></label>
+        <label class="quiz-option"><input type="radio" name="q1" value="b"><span>Protecting information through cryptographic techniques</span></label>
+        <label class="quiz-option"><input type="radio" name="q1" value="c"><span>Improving network speed</span></label>
+        <label class="quiz-option"><input type="radio" name="q1" value="d"><span>Creating computer programs</span></label>
+
+        <hr>
+
+        <h3>2. Which cryptographic service ensures that data has not been modified without authorization?</h3>
+        <label class="quiz-option"><input type="radio" name="q2" value="a" required><span>Confidentiality</span></label>
+        <label class="quiz-option"><input type="radio" name="q2" value="b"><span>Authentication</span></label>
+        <label class="quiz-option"><input type="radio" name="q2" value="c"><span>Integrity</span></label>
+        <label class="quiz-option"><input type="radio" name="q2" value="d"><span>Availability</span></label>
+
+        <hr>
+
+        <h3>3. Which key is used in symmetric cryptography?</h3>
+        <label class="quiz-option"><input type="radio" name="q3" value="a" required><span>Only a public key</span></label>
+        <label class="quiz-option"><input type="radio" name="q3" value="b"><span>Only a private key</span></label>
+        <label class="quiz-option"><input type="radio" name="q3" value="c"><span>Two unrelated keys</span></label>
+        <label class="quiz-option"><input type="radio" name="q3" value="d"><span>The same secret key for encryption and decryption</span></label>
+
+        <hr>
+
+        <h3>4. How many rounds are used in AES-128?</h3>
+        <label class="quiz-option"><input type="radio" name="q4" value="a" required><span>8</span></label>
+        <label class="quiz-option"><input type="radio" name="q4" value="b"><span>10</span></label>
+        <label class="quiz-option"><input type="radio" name="q4" value="c"><span>12</span></label>
+        <label class="quiz-option"><input type="radio" name="q4" value="d"><span>14</span></label>
+
+        <hr>
+
+        <h2>Section 2: Asymmetric Cryptography and RSA</h2>
+
+        <h3>5. How many keys are used in asymmetric cryptography?</h3>
+        <label class="quiz-option"><input type="radio" name="q5" value="a" required><span>One</span></label>
+        <label class="quiz-option"><input type="radio" name="q5" value="b"><span>Two mathematically related keys</span></label>
+        <label class="quiz-option"><input type="radio" name="q5" value="c"><span>Three</span></label>
+        <label class="quiz-option"><input type="radio" name="q5" value="d"><span>Four</span></label>
+
+        <hr>
+
+        <h3>6. Which key is used to decrypt a message encrypted with the receiver's public key?</h3>
+        <label class="quiz-option"><input type="radio" name="q6" value="a" required><span>Sender's public key</span></label>
+        <label class="quiz-option"><input type="radio" name="q6" value="b"><span>Sender's private key</span></label>
+        <label class="quiz-option"><input type="radio" name="q6" value="c"><span>Receiver's private key</span></label>
+        <label class="quiz-option"><input type="radio" name="q6" value="d"><span>Receiver's public key</span></label>
+
+        <hr>
+
+        <h3>7. In RSA, how is the modulus n calculated?</h3>
+        <label class="quiz-option"><input type="radio" name="q7" value="a" required><span>n = p + q</span></label>
+        <label class="quiz-option"><input type="radio" name="q7" value="b"><span>n = p - q</span></label>
+        <label class="quiz-option"><input type="radio" name="q7" value="c"><span>n = p / q</span></label>
+        <label class="quiz-option"><input type="radio" name="q7" value="d"><span>n = p × q</span></label>
+
+        <hr>
+
+        <h3>8. Which key is used by the sender to create a digital signature?</h3>
+        <label class="quiz-option"><input type="radio" name="q8" value="a" required><span>Sender's private key</span></label>
+        <label class="quiz-option"><input type="radio" name="q8" value="b"><span>Sender's public key</span></label>
+        <label class="quiz-option"><input type="radio" name="q8" value="c"><span>Receiver's private key</span></label>
+        <label class="quiz-option"><input type="radio" name="q8" value="d"><span>Receiver's public key</span></label>
+
+        <hr>
+
+        <h2>Section 3: ECC and Digital Signatures</h2>
+
+        <h3>9. What does ECC stand for?</h3>
+        <label class="quiz-option"><input type="radio" name="q9" value="a" required><span>Electronic Code Cryptography</span></label>
+        <label class="quiz-option"><input type="radio" name="q9" value="b"><span>Elliptic Curve Cryptography</span></label>
+        <label class="quiz-option"><input type="radio" name="q9" value="c"><span>Encrypted Communication Code</span></label>
+        <label class="quiz-option"><input type="radio" name="q9" value="d"><span>Electronic Cipher Code</span></label>
+
+        <hr>
+
+        <h3>10. What mathematical problem forms the security basis of ECC?</h3>
+        <label class="quiz-option"><input type="radio" name="q10" value="a" required><span>Integer addition problem</span></label>
+        <label class="quiz-option"><input type="radio" name="q10" value="b"><span>Prime number generation</span></label>
+        <label class="quiz-option"><input type="radio" name="q10" value="c"><span>Elliptic Curve Discrete Logarithm Problem</span></label>
+        <label class="quiz-option"><input type="radio" name="q10" value="d"><span>Message compression problem</span></label>
+
+        <hr>
+
+        <h3>11. In ECC, what does scalar multiplication Q = kP represent?</h3>
+        <label class="quiz-option"><input type="radio" name="q11" value="a" required><span>Adding point P to itself k times</span></label>
+        <label class="quiz-option"><input type="radio" name="q11" value="b"><span>Dividing point P by k</span></label>
+        <label class="quiz-option"><input type="radio" name="q11" value="c"><span>Encrypting point P using k</span></label>
+        <label class="quiz-option"><input type="radio" name="q11" value="d"><span>Generating a hash of point P</span></label>
+
+        <hr>
+
+        <h3>12. Which of the following is NOT a service provided by digital signatures?</h3>
+        <label class="quiz-option"><input type="radio" name="q12" value="a" required><span>Authentication</span></label>
+        <label class="quiz-option"><input type="radio" name="q12" value="b"><span>Integrity</span></label>
+        <label class="quiz-option"><input type="radio" name="q12" value="c"><span>Non-repudiation</span></label>
+        <label class="quiz-option"><input type="radio" name="q12" value="d"><span>Confidentiality</span></label>
+
+        <hr>
+
+        <h2>Section 4: Hash Functions and Applications</h2>
+
+        <h3>13. What is the output digest size of SHA-256?</h3>
+        <label class="quiz-option"><input type="radio" name="q13" value="a" required><span>128 bits</span></label>
+        <label class="quiz-option"><input type="radio" name="q13" value="b"><span>160 bits</span></label>
+        <label class="quiz-option"><input type="radio" name="q13" value="c"><span>256 bits</span></label>
+        <label class="quiz-option"><input type="radio" name="q13" value="d"><span>512 bits</span></label>
+
+        <hr>
+
+        <h3>14. What is the top-level hash value of a Merkle Tree called?</h3>
+        <label class="quiz-option"><input type="radio" name="q14" value="a" required><span>Leaf Hash</span></label>
+        <label class="quiz-option"><input type="radio" name="q14" value="b"><span>Merkle Root</span></label>
+        <label class="quiz-option"><input type="radio" name="q14" value="c"><span>Parent Key</span></label>
+        <label class="quiz-option"><input type="radio" name="q14" value="d"><span>Block Hash</span></label>
+
+        <hr>
+
+        <h3>15. What is the main characteristic of a Distributed Hash Table (DHT)?</h3>
+        <label class="quiz-option"><input type="radio" name="q15" value="a" required><span>Storing all data in a single central location</span></label>
+        <label class="quiz-option"><input type="radio" name="q15" value="b"><span>Distributing data across multiple network nodes</span></label>
+        <label class="quiz-option"><input type="radio" name="q15" value="c"><span>Encrypting all network messages</span></label>
+        <label class="quiz-option"><input type="radio" name="q15" value="d"><span>Generating private keys</span></label>
+
+        <br>
+
+        <button type="submit">Submit Final Assessment</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

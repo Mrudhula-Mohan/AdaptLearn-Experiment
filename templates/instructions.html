@@ -1,0 +1,41 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AdaptLearn - Instructions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Welcome, {{ name }}!</h1>
+
+        <h2>Experiment Instructions</h2>
+
+        <p>Thank you for participating in our learning experiment.</p>
+
+        <p>You will complete four learning sessions.</p>
+
+        <p>Each session consists of:</p>
+
+        <ul>
+            <li>A learning module</li>
+            <li>A short assessment containing 5 questions</li>
+        </ul>
+
+        <p>After completing all four sessions, you will take a final assessment containing 15 questions.</p>
+
+        <p>Please read the learning materials carefully and answer the questions independently.</p>
+
+        <p><strong>Click the button below when you are ready.</strong></p>
+
+        <button onclick="window.location.href='/session/1'">
+    Start Learning
+</button>
+
+    </div>
+
+</body>
+</html>
+```

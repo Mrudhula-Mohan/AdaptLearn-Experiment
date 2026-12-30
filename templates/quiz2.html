@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 2 Assessment</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .quiz-question {
+            background: #ffffff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .quiz-question h3 {
+            margin-bottom: 15px;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .quiz-option:hover {
+            background: #f0f4ff;
+        }
+
+        .quiz-option input {
+            margin-top: 4px;
+            cursor: pointer;
+        }
+
+        .submit-button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="lesson-container">
+
+    <h1>Session 2 Assessment</h1>
+
+    <p>
+        Test your understanding of Asymmetric Cryptography and RSA.
+        Answer all five questions.
+    </p>
+
+    <form method="POST" action="{{ url_for('quiz_two') }}">
+
+        <!-- Question 1 -->
+        <div class="quiz-question">
+            <h3>1. Which of the following describes asymmetric cryptography?</h3>
+
+            <label class="quiz-option">
+                <input type="radio" name="q1" value="a" required>
+                <span>It uses only one key for encryption and decryption.</span>
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="q1" value="b">
+                <span>It uses two different but mathematically related keys.</span>
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="q1" value="c">
+                <span>It does not use encryption keys.</span>
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="q1" value="d">
+                <span>It uses only hash functions.</span>
+            </label>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="quiz-question">
+            <h3>2. Which key is used to decrypt a message encrypted with the receiver's public key?</h3>
+
+            <label class="quiz-option">
+                <input type="radio" name="q2" value="a" required>
+                <span>Sender's public key</span>
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="q2" value="b">
+                <span>Receiver's public key</span>
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="q2" value="c">
+                <span>Receiver's private key</span>
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="q2" value="d">
+                <span>Master key</span>
+            </label>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="quiz-question">
+            <h3>3. In a digital signature system, which key is used by the sender to sign the message?</h3>
+
+            <label class="quiz-option">
+                <input type="radio" name="q3" value="a" required>
+                <span>Sender's private key</span>
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="q3" value="b">
+                <span>Sender's public key</span>
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="q3" value="c">
+                <span>Receiver's public key</span>
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="q3" value="d">
+                <span>Receiver's private key</span>
+            </label>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="quiz-question">
+            <h3>4. In RSA, how is the modulus (n) calculated?</h3>
+
+            <label class="quiz-option">
+                <input type="radio" name="q4" value="a" required>
+                <span>n = p + q</span>
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="q4" value="b">
+                <span>n = p - q</span>
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="q4" value="c">
+                <span>n = p / q</span>
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="q4" value="d">
+                <span>n = p × q</span>
+            </label>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="quiz-question">
+            <h3>5. Which mathematical operation is used for RSA encryption?</h3>
+
+            <label class="quiz-option">
+                <input type="radio" name="q5" value="a" required>
+                <span>C = M<sup>d</sup> mod n</span>
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="q5" value="b">
+                <span>C = M<sup>e</sup> mod n</span>
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="q5" value="c">
+                <span>C = M + e + n</span>
+            </label>
+
+            <label class="quiz-option">
+                <input type="radio" name="q5" value="d">
+                <span>C = M × n</span>
+            </label>
+        </div>
+
+        <button type="submit" class="submit-button">
+            Submit Assessment
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

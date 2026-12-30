@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Assessment Completed!</h1>
+
+    <h2>Your Score: {{ score }}/5</h2>
+
+    <h2>Your Reward: {{ reward }}</h2>
+
+    <p>Your answers have been recorded successfully.</p>
+
+    <p>Thank you for completing the session.</p>
+
+    {% if session_number < 4 %}
+
+        <hr>
+
+        <h2>Great work!</h2>
+
+        <p>You have completed Session {{ session_number }}.</p>
+
+        <p>You can now continue to the next learning session.</p>
+
+        <a href="/session/{{ session_number + 1 }}">
+            <button type="button">Continue to Session {{ session_number + 1 }}</button>
+        </a>
+
+    {% elif session_number == 4 %}
+
+        <hr>
+
+        <h2>You have completed all four learning sessions!</h2>
+
+        <p>You can now proceed to the Final Assessment.</p>
+
+        <a href="/final-assessment">
+            <button type="button">Start Final Assessment</button>
+        </a>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

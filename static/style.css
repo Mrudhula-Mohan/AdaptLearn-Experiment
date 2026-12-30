@@ -1,0 +1,317 @@
+
+/* =====================================
+   GENERAL PAGE STYLING
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
+
+/* =====================================
+   GENERAL CONTAINER
+===================================== */
+
+.container {
+    width: 420px;
+    max-width: 92%;
+    margin: 80px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* =====================================
+   LESSON PAGE LAYOUT
+===================================== */
+
+.lesson-container {
+    width: 75%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px 40px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    line-height: 1.7;
+    transition: border-color 0.2s ease;
+}
+
+.lesson-container h1 {
+    text-align: center;
+}
+
+.lesson-container h2 {
+    text-align: left;
+    margin-top: 25px;
+}
+
+.lesson-container h3 {
+    margin-top: 20px;
+}
+
+.lesson-container p {
+    text-align: justify;
+}
+
+/* =====================================
+   FORMS AND BUTTONS
+===================================== */
+
+label {
+    display: block;
+    margin-top: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+
+/* =====================================
+   CONCEPT BOXES AND TABLES
+===================================== */
+
+.concept-box {
+    background-color: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 6px;
+}
+
+.lesson-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background-color: #2563eb;
+    color: white;
+}
+
+/* =====================================
+   QUIZ OPTIONS
+===================================== */
+
+.quiz-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.quiz-option input[type="radio"] {
+    flex-shrink: 0;
+    margin: 4px 0 0;
+    width: 16px;
+    height: 16px;
+}
+
+.quiz-option span {
+    display: block;
+    flex: 1;
+    line-height: 1.5;
+}
+
+/* =====================================
+   LEARNING AID VISIBILITY
+===================================== */
+
+/* Common learning aid styling */
+
+.lesson-container .variant-hint,
+.lesson-container .variant-example,
+.lesson-container .variant-challenge {
+    display: none;
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    line-height: 1.6;
+}
+
+/* Show only the selected learning aid */
+
+.lesson-container.variant-hint .variant-hint {
+    display: block;
+}
+
+.lesson-container.variant-example .variant-example {
+    display: block;
+}
+
+.lesson-container.variant-challenge .variant-challenge {
+    display: block;
+}
+
+/* =====================================
+   1. HINT-HEAVY VARIANT
+===================================== */
+
+.lesson-container.variant-hint {
+    border-top: 7px solid #2563eb;
+}
+
+.lesson-container.variant-hint h2 {
+    color: #1d4ed8;
+    border-left: 4px solid #2563eb;
+    padding-left: 12px;
+}
+
+.lesson-container.variant-hint h3 {
+    color: #1e40af;
+}
+
+.lesson-container.variant-hint .variant-hint {
+    background-color: #dbeafe;
+    border-left: 5px solid #2563eb;
+}
+
+.lesson-container.variant-hint .concept-box {
+    background-color: #eff6ff;
+}
+
+/* =====================================
+   2. EXAMPLE-DRIVEN VARIANT
+===================================== */
+
+.lesson-container.variant-example {
+    border-top: 7px solid #059669;
+}
+
+.lesson-container.variant-example h2 {
+    color: #047857;
+}
+
+.lesson-container.variant-example h3 {
+    color: #065f46;
+}
+
+.lesson-container.variant-example .variant-example {
+    background-color: #d1fae5;
+    border-left: 5px solid #059669;
+}
+
+.lesson-container.variant-example .concept-box {
+    background-color: #ecfdf5;
+}
+
+/* =====================================
+   3. CONCISE VARIANT
+===================================== */
+
+.lesson-container.variant-concise {
+    border-top: 7px solid #64748b;
+}
+
+.lesson-container.variant-concise h2 {
+    color: #334155;
+    margin-top: 22px;
+}
+
+.lesson-container.variant-concise h3 {
+    color: #475569;
+    margin-top: 16px;
+}
+
+.lesson-container.variant-concise p {
+    line-height: 1.45;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.lesson-container.variant-concise ul,
+.lesson-container.variant-concise ol {
+    margin-top: 8px;
+    margin-bottom: 10px;
+}
+
+.lesson-container.variant-concise .concept-box {
+    background-color: #f1f5f9;
+}
+
+/* =====================================
+   4. CHALLENGE-ORIENTED VARIANT
+===================================== */
+
+.lesson-container.variant-challenge {
+    border-top: 7px solid #9333ea;
+}
+
+.lesson-container.variant-challenge h2 {
+    color: #7e22ce;
+    border-bottom: 2px solid #d8b4fe;
+    padding-bottom: 8px;
+}
+
+.lesson-container.variant-challenge h3 {
+    color: #6b21a8;
+}
+
+.lesson-container.variant-challenge .variant-challenge {
+    background-color: #f3e8ff;
+    border-left: 5px solid #9333ea;
+}
+
+.lesson-container.variant-challenge .concept-box {
+    background-color: #faf5ff;
+}
+
+/* =====================================
+   RESPONSIVE LAYOUT
+===================================== */
+
+@media (max-width: 768px) {
+    .lesson-container {
+        width: 92%;
+        padding: 22px;
+        margin: 20px auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 92%;
+        padding: 20px;
+    }
+
+    .lesson-container {
+        width: 95%;
+        padding: 16px;
+    }
+}

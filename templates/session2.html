@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 2 - Asymmetric Cryptography and RSA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container lesson-container variant-{{ ui_variant|default('concise') }}">
+
+    <p>SESSION 2 OF 4</p>
+
+    <h1>Asymmetric Cryptography and RSA</h1>
+
+    <p>
+        In this session, we will learn about asymmetric cryptography,
+        public and private keys, digital signatures and the RSA algorithm.
+    </p>
+
+    <div class="variant-hint">
+        <h3>Learning Roadmap</h3>
+        <ul>
+            <li>Understand public and private keys.</li>
+            <li>Learn the encryption and decryption process.</li>
+            <li>Understand digital signatures.</li>
+            <li>Remember the RSA key-generation steps and formulas.</li>
+        </ul>
+        <strong>Study tip:</strong> Pay special attention to the RSA formulas
+        and the difference between encryption and digital signatures.
+    </div>
+
+    <div class="variant-example">
+        <h3>Let's Start with a Situation</h3>
+        Imagine you want to send a confidential message to someone
+        without meeting them beforehand to exchange a secret key.
+        Asymmetric cryptography makes this possible using a public key
+        and a private key.
+    </div>
+
+    <div class="variant-challenge">
+        <h3>Opening Challenge</h3>
+        Two people have never communicated before. They want to exchange
+        confidential information over a public network.
+        <p><strong>Question:</strong> How can they communicate securely
+        without first sharing a secret encryption key?</p>
+    </div>
+
+    <hr>
+
+    <h2>1. What is Asymmetric Cryptography?</h2>
+
+    <div class="concept-box">
+        <p>
+            Asymmetric cryptography is a type of cryptography in which
+            the key used to encrypt data is different from the key used
+            to decrypt data.
+        </p>
+        <p>
+            It uses two keys: a public key and a private key.
+            Therefore, it is also known as <strong>public key cryptography</strong>.
+        </p>
+    </div>
+
+    <div class="variant-hint">
+        <strong>Remember:</strong>
+        Asymmetric cryptography = Two different, mathematically related keys.
+        <br><br>
+        Unlike symmetric cryptography, it does not use one shared secret
+        key for both operations.
+    </div>
+
+    <div class="variant-example">
+        <strong>Real-world analogy:</strong>
+        Think of a public key as an open mailbox slot. Anyone can put
+        a message inside, but only the person with the private key
+        can unlock the mailbox and read it.
+    </div>
+
+    <div class="variant-challenge">
+        <strong>Think about it:</strong>
+        Why would using two different keys make secure communication
+        easier between people who have never exchanged a secret key?
+    </div>
+
+    <h3>Examples</h3>
+    <ul>
+        <li>RSA</li>
+        <li>DSA (Digital Signature Algorithm)</li>
+    <li>ElGamal Encryption</li>
+</ul>
+
+<hr>
+
+<h2>2. Public Key and Private Key</h2>
+
+<div class="concept-box">
+    <h3>Public Key</h3>
+    <p>
+        The public key can be shared with anyone.
+        It is used as the encryption key in the RSA encryption process.
+    </p>
+</div>
+
+<div class="concept-box">
+    <h3>Private Key</h3>
+    <p>
+        The private key must be kept secret by its owner.
+        It is used to decrypt data encrypted using the corresponding
+        public key.
+    </p>
+</div>
+
+<div class="variant-hint">
+    <strong>Key Point:</strong><br>
+    Public key → Encryption<br>
+    Private key → Decryption
+</div>
+
+<div class="variant-example">
+    <h3>Example: Sending a Confidential Message</h3>
+    <ol>
+        <li>Bob shares his public key with Alice.</li>
+        <li>Alice encrypts her message using Bob's public key.</li>
+        <li>Alice sends the ciphertext to Bob.</li>
+        <li>Bob decrypts it using his private key.</li>
+    </ol>
+    Only Bob has the corresponding private key.
+</div>
+
+<div class="variant-challenge">
+    <strong>Quick Reflection:</strong>
+    If someone obtains your public key, can they decrypt a message
+    encrypted using that key? Explain why.
+</div>
+
+<hr>
+
+<h2>3. How Asymmetric Encryption Works</h2>
+
+<ol>
+    <li>The sender obtains the receiver's public key.</li>
+    <li>The sender encrypts the message using the public key.</li>
+    <li>The encrypted message is sent to the receiver.</li>
+    <li>The receiver decrypts the message using their private key.</li>
+</ol>
+
+<div class="concept-box">
+    <p><strong>Remember:</strong></p>
+    <p>
+        Public key → Encryption<br>
+        Private key → Decryption
+    </p>
+</div>
+
+<div class="variant-hint">
+    <strong>Exam Tip:</strong>
+    The receiver's private key is used for decryption,
+    not the sender's private key.
+</div>
+
+<div class="variant-example">
+    <strong>Communication Flow:</strong>
+    <p>Alice → Encrypts using Bob's public key → Ciphertext → Bob</p>
+    <p>Bob → Decrypts using Bob's private key → Original message</p>
+</div>
+
+<div class="variant-challenge">
+    <strong>Apply Your Knowledge:</strong>
+    Alice wants to send a message to Bob. Whose public key
+    should Alice obtain? Whose private key is used to decrypt it?
+</div>
+
+<hr>
+
+<h2>4. Digital Signatures Using Public Key Cryptography</h2>
+
+<p>
+    Public key cryptography can also be used for digital signatures.
+</p>
+
+<ol>
+    <li>The sender signs the data using their private key.</li>
+    <li>The signed data is transmitted to the receiver.</li>
+    <li>The receiver verifies the signature using the sender's public key.</li>
+</ol>
+
+<div class="concept-box">
+    <p>
+        In this model, the sender's private key is used for signing,
+        and the sender's public key is used for verification.
+    </p>
+    <p>
+        This process verifies the origin and integrity of the message.
+        It does not encrypt the message.
+    </p>
+</div>
+
+<div class="variant-hint">
+    <strong>Important Exam Tip:</strong>
+    Digital signatures use the sender's private key for signing
+    and the sender's public key for verification.
+    <br><br>
+    Do not confuse this with message encryption.
+</div>
+
+<div class="variant-example">
+    <h3>Practical Example</h3>
+    A person digitally signs an electronic document using their
+    private key. The receiver uses the sender's public key to
+    verify that the document was signed by the corresponding key
+    holder and has not been altered.
+</div>
+
+<div class="variant-challenge">
+    <strong>Think Carefully:</strong>
+    Why does a digital signature use the sender's private key
+    rather than the receiver's private key?
+</div>
+
+<hr>
+
+<h2>5. Categories of Asymmetric Algorithms</h2>
+
+<p>Public key cryptography algorithms are based on different mathematical problems.</p>
+
+<ul>
+    <li><strong>Integer Factorization:</strong> Based on the difficulty of factoring large integers. RSA is an example.</li>
+    <li><strong>Discrete Logarithm:</strong> Based on the computational difficulty of finding an exponent in modular arithmetic.</li>
+    <li><strong>Elliptic Curves:</strong> Based on the discrete logarithm problem in the context of elliptic curves.</li>
+</ul>
+
+<div class="variant-hint">
+    <strong>Remember the Associations:</strong>
+    <ul>
+        <li>RSA → Integer Factorization Problem</li>
+        <li>ElGamal → Discrete Logarithm Problem</li>
+        <li>ECC → Elliptic Curve Discrete Logarithm Problem</li>
+    </ul>
+</div>
+
+<div class="variant-example">
+    <strong>Comparison:</strong>
+    RSA relies on integer factorization, while elliptic-curve
+    cryptography relies on a discrete logarithm problem defined
+    over elliptic curves.
+</div>
+
+<div class="variant-challenge">
+    <strong>Quick Challenge:</strong>
+    Which mathematical problem provides the security basis of RSA?
+    Why is it difficult to reverse the operation?
+</div>
+
+<hr>
+
+<h2>6. RSA Algorithm</h2>
+
+<div class="concept-box">
+    <p>
+        RSA stands for Rivest, Shamir and Adleman.
+        It is a public key cryptography algorithm based on the
+        integer factorization problem.
+    </p>
+    <p>
+        Multiplying two large prime numbers is easy, but factoring
+        their product back into the original prime numbers is
+        computationally difficult.
+    </p>
+</div>
+
+<div class="variant-hint">
+    <strong>Key Idea:</strong>
+    RSA security is based on the difficulty of factoring a large
+    composite number into its original prime factors.
+</div>
+
+<div class="variant-example">
+    <strong>Simple Analogy:</strong>
+    Multiplying 3 × 11 gives 33 immediately.
+    However, when given a sufficiently large product of two
+    prime numbers, finding the original factors can be difficult.
+    RSA uses this mathematical property.
+</div>
+
+<div class="variant-challenge">
+    <strong>Think:</strong>
+    Why is multiplying two prime numbers not considered as
+    computationally difficult as factoring their large product?
+</div>
+
+<h3>RSA Key Generation Steps</h3>
+
+<h3>Step 1: Modulus Generation</h3>
+<ul>
+    <li>Select two large prime numbers, p and q.</li>
+    <li>Multiply them to generate the modulus n.</li>
+</ul>
+
+<div class="concept-box">
+    <p><strong>n = p × q</strong></p>
+</div>
+
+<h3>Step 2: Calculate Euler's Totient Function</h3>
+
+<p>Calculate Euler's Totient Function using:</p>
+
+<div class="concept-box">
+    <p><strong>φ(n) = (p − 1)(q − 1)</strong></p>
+</div>
+
+<h3>Step 3: Generate the Co-prime Number</h3>
+
+<p>
+    Select a number e such that it satisfies the following conditions:
+</p>
+
+<div class="concept-box">
+    <p><strong>1 &lt; e &lt; φ(n)</strong></p>
+    <p><strong>gcd(e, φ(n)) = 1</strong></p>
+</div>
+
+<h3>Step 4: Generate the Public Key</h3>
+
+<p>The public key consists of the modulus and the co-prime number.</p>
+
+<div class="concept-box">
+    <p><strong>Public Key = (n, e)</strong></p>
+</div>
+
+<h3>Step 5: Generate the Private Key</h3>
+
+<p>
+    Calculate d using p, q and e. The private key uses the
+    modular multiplicative inverse of e modulo φ(n).
+</p>
+
+<div class="concept-box">
+    <p><strong>e × d mod φ(n) = 1</strong></p>
+    <p><strong>Private Key = (n, d)</strong></p>
+</div>
+
+<div class="variant-hint">
+    <h3>RSA Key Generation Memory Guide</h3>
+    <ol>
+        <li>Choose p and q.</li>
+        <li>Calculate n = p × q.</li>
+        <li>Calculate φ(n) = (p − 1)(q − 1).</li>
+        <li>Choose e such that gcd(e, φ(n)) = 1.</li>
+        <li>Calculate d, the modular inverse of e.</li>
+    </ol>
+    <strong>Remember:</strong> Public key = (n, e);
+    Private key = (n, d).
+</div>
+
+<div class="variant-example">
+    <h3>Worked Example: RSA Key Generation</h3>
+
+    Suppose:
+    <p>p = 3 and q = 11</p>
+
+    <p><strong>Step 1:</strong> Calculate n.</p>
+    <p>n = 3 × 11 = 33</p>
+
+    <p><strong>Step 2:</strong> Calculate φ(n).</p>
+    <p>φ(n) = (3 − 1)(11 − 1) = 20</p>
+
+    <p><strong>Step 3:</strong> Choose e = 3.</p>
+    <p>gcd(3, 20) = 1, so this choice is valid.</p>
+
+    <p><strong>Step 4:</strong> Calculate d = 7.</p>
+    <p>3 × 7 = 21 ≡ 1 (mod 20)</p>
+
+    <p><strong>Result:</strong></p>
+    <ul>
+        <li>Public key = (33, 3)</li>
+        <li>Private key = (33, 7)</li>
+    </ul>
+    <p><em>This is a small educational example, not a secure real-world key.</em></p>
+</div>
+
+<div class="variant-challenge">
+    <h3>RSA Calculation Challenge</h3>
+    Suppose p = 5 and q = 7.
+
+    <ol>
+        <li>Calculate n.</li>
+        <li>Calculate φ(n).</li>
+        <li>Check whether e = 5 is a valid choice.</li>
+        <li>Identify which values form the public key.</li>
+    </ol>
+    Try solving before checking the formulas above.
+</div>
+
+<hr>
+
+<h2>7. RSA Encryption and Decryption</h2>
+
+<p>
+    RSA uses mathematical operations involving modular exponentiation
+    for encryption and decryption.
+</p>
+
+<div class="concept-box">
+    <h3>Encryption</h3>
+    <p><strong>C = M<sup>e</sup> mod n</strong></p>
+    <p>
+        M represents the plaintext message, and C represents the
+        resulting ciphertext.
+    </p>
+</div>
+
+<div class="concept-box">
+    <h3>Decryption</h3>
+    <p><strong>M = C<sup>d</sup> mod n</strong></p>
+    <p>
+        The receiver uses the private key to recover the original message.
+    </p>
+</div>
+
+<div class="variant-hint">
+    <strong>Formula Reminder:</strong>
+    <ul>
+        <li>Encryption: C = M<sup>e</sup> mod n</li>
+        <li>Decryption: M = C<sup>d</sup> mod n</li>
+    </ul>
+    Encryption uses exponent e (public key).
+    Decryption uses exponent d (private key).
+</div>
+
+<div class="variant-example">
+    <h3>Worked Example: RSA Encryption and Decryption</h3>
+
+    Using the small educational keys from the previous example:
+
+    <ul>
+        <li>Public key = (33, 3)</li>
+        <li>Private key = (33, 7)</li>
+        <li>Plaintext M = 2</li>
+    </ul>
+
+    <strong>Encryption:</strong>
+    <p>C = 2<sup>3</sup> mod 33</p>
+    <p>C = 8</p>
+
+    <strong>Decryption:</strong>
+    <p>M = 8<sup>7</sup> mod 33</p>
+    <p>M = 2</p>
+
+    The original plaintext is recovered.
+</div>
+
+<div class="variant-challenge">
+    <strong>Test Yourself:</strong>
+    If the encryption exponent is e, which exponent is used
+    during RSA decryption? What is the purpose of the modulus n?
+</div>
+
+<hr>
+
+<h2>8. Symmetric vs. Asymmetric Cryptography</h2>
+
+<div style="overflow-x:auto;">
+    <table>
+        <thead>
+            <tr>
+                <th>Symmetric Cryptography</th>
+                <th>Asymmetric Cryptography</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Uses a single key for encryption and decryption.</td>
+                <td>Uses a public key and a private key.</td>
+            </tr>
+            <tr>
+                <td>Ciphertext size is the same or smaller than plaintext.</td>
+                <td>Ciphertext size is the same or larger than plaintext.</td>
+            </tr>
+            <tr>
+                <td>Used for transferring large amounts of data.</td>
+                <td>Used for transferring small amounts of data and key exchange.</td>
+            </tr>
+            <tr>
+                <td>Encryption process is fast.</td>
+                <td>Encryption process is slower.</td>
+            </tr>
+            <tr>
+                <td>Example: AES and DES.</td>
+                <td>Example: RSA and DSA.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="variant-hint">
+    <strong>Quick Revision:</strong>
+    Symmetric = One shared key, faster encryption.<br>
+    Asymmetric = Two related keys, slower encryption.
+</div>
+
+<div class="variant-example">
+    <strong>Practical Understanding:</strong>
+    Symmetric cryptography is suitable for encrypting large amounts
+    of data efficiently. Asymmetric cryptography can help establish
+    secure communication and support digital signatures.
+</div>
+
+<div class="variant-challenge">
+    <strong>Final Challenge:</strong>
+    A system needs to encrypt a large amount of data quickly and
+    also needs a mechanism to exchange keys securely.
+    Explain why combining symmetric and asymmetric cryptography
+    can be useful.
+</div>
+
+<div class="concept-box">
+    <h3>Session Summary</h3>
+    <ul>
+        <li>Asymmetric cryptography uses two different keys.</li>
+        <li>The public key can be shared, but the private key must remain secret.</li>
+        <li>RSA is based on the integer factorization problem.</li>
+        <li>The RSA public key is (n, e).</li>
+        <li>The RSA private key is (n, d).</li>
+        <li>Digital signatures use the sender's private key for signing.</li>
+    </ul>
+</div>
+
+<hr>
+
+<h2>Session 2 Completed?</h2>
+
+<p>
+    You have completed the learning material for Session 2.
+    Proceed to the assessment to check your understanding.
+</p>
+
+<a href="{{ url_for('quiz_two') }}">
+    <button type="button">Proceed to Session 2 Assessment</button>
+</a>
+
+</div>
+
+</body>
+</html>

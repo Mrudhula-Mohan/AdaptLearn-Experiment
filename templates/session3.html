@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 3 - ECC and Digital Signatures</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container lesson-container variant-{{ ui_variant|default('concise') }}">
+
+    <p>SESSION 3 OF 4</p>
+
+    <h1>Elliptic Curve Cryptography and Digital Signatures</h1>
+
+    <p>
+        In this session, we will learn about Elliptic Curve Cryptography,
+        its mathematical foundation, advantages and applications.
+        We will also understand digital signatures.
+    </p>
+
+    <div class="variant-hint">
+        <h3>Learning Roadmap</h3>
+        <ul>
+            <li>Understand the elliptic curve equation.</li>
+            <li>Learn point addition, point doubling and scalar multiplication.</li>
+            <li>Understand ECC key generation and ECDLP.</li>
+            <li>Learn the working and services of digital signatures.</li>
+        </ul>
+        <strong>Study tip:</strong> Focus on Q = kP and the difference
+        between private and public keys.
+    </div>
+
+    <div class="variant-example">
+        <h3>Let's Start with a Practical Situation</h3>
+        Imagine a mobile device that needs to perform secure
+        communication but has limited processing power and storage.
+        ECC is useful in such situations because it provides comparable
+        security with relatively smaller keys.
+    </div>
+
+    <div class="variant-challenge">
+        <h3>Opening Challenge</h3>
+        Two cryptographic systems provide comparable security,
+        but one uses significantly smaller keys.
+        <p><strong>Think:</strong> Why could the system with smaller
+        keys be more suitable for mobile and embedded devices?</p>
+    </div>
+
+    <hr>
+
+    <h2>1. What is Elliptic Curve Cryptography?</h2>
+
+    <div class="concept-box">
+        <p>
+            Elliptic Curve Cryptography (ECC) is a public key cryptography
+            technique based on the mathematical properties of elliptic curves
+            over finite fields.
+        </p>
+        <p>
+            It provides security using smaller key sizes compared with
+            traditional public key algorithms such as RSA.
+        </p>
+    </div>
+
+    <div class="variant-hint">
+        <strong>Remember:</strong>
+        ECC is a public key cryptography technique.
+        It uses a public key and a private key.
+        Its security is based on the Elliptic Curve Discrete Logarithm Problem.
+    </div>
+
+    <div class="variant-example">
+        <strong>Practical Example:</strong>
+        ECC is useful in devices with limited memory and processing
+        resources, such as mobile and embedded devices, because it
+        can provide comparable security with smaller keys.
+</div>
+
+<div class="variant-challenge">
+    <strong>Think about it:</strong>
+    Why might smaller cryptographic keys be useful for devices
+    with limited storage and processing power?
+    Consider memory requirements and communication overhead.
+</div>
+
+<h3>Important Characteristics</h3>
+
+<ul>
+    <li>Uses public and private key pairs.</li>
+    <li>Provides strong security with relatively small keys.</li>
+    <li>Requires less storage and computational resources for comparable security levels.</li>
+    <li>Useful in mobile devices and resource-constrained environments.</li>
+</ul>
+
+<hr>
+
+<h2>2. Elliptic Curve Equation</h2>
+
+<p>
+    An elliptic curve over a field can be represented using the
+    following equation:
+</p>
+
+<div class="concept-box">
+    <h3>Elliptic Curve Equation</h3>
+    <p><strong>y² = x³ + ax + b</strong></p>
+    <p>
+        Here, a and b are constants, and x and y represent
+        coordinates on the curve.
+    </p>
+</div>
+
+<p>
+    For a non-singular elliptic curve, the constants must satisfy:
+</p>
+
+<div class="concept-box">
+    <p><strong>4a³ + 27b² ≠ 0</strong></p>
+</div>
+
+<div class="variant-hint">
+    <strong>Exam Tip:</strong>
+    Remember both expressions:
+    <ul>
+        <li>Curve equation: y² = x³ + ax + b</li>
+        <li>Non-singular condition: 4a³ + 27b² ≠ 0</li>
+    </ul>
+    The non-singular condition ensures that the curve has
+    no singular points.
+</div>
+
+<div class="variant-example">
+    <strong>Understand the equation:</strong>
+    The constants a and b determine the shape of the curve.
+    Points satisfying the equation belong to that elliptic curve.
+    The equation and non-singular condition define the mathematical
+    structure used by ECC.
+</div>
+
+<div class="variant-challenge">
+    <strong>Quick Challenge:</strong>
+    What condition must a and b satisfy for the curve to be
+    non-singular? What would happen if the condition were violated?
+</div>
+
+<hr>
+
+<h2>3. Mathematical Operations in ECC</h2>
+
+<p>
+    ECC uses mathematical operations involving points on an elliptic curve.
+</p>
+
+<h3>Point Addition</h3>
+
+<p>
+    Point addition is the operation of combining two points
+    on an elliptic curve to obtain another point on the same curve.
+</p>
+
+<h3>Point Doubling</h3>
+
+<p>
+    Point doubling is the operation of adding a point to itself
+    to obtain another point on the elliptic curve.
+</p>
+
+<h3>Scalar Multiplication</h3>
+
+<div class="concept-box">
+    <p>
+        Scalar multiplication involves repeatedly adding a point
+        to itself.
+    </p>
+    <p><strong>Q = kP</strong></p>
+    <p>
+        Here, P is a point on the curve, k is an integer,
+        and Q is the resulting point.
+    </p>
+</div>
+
+<div class="variant-hint">
+    <strong>Remember the Difference:</strong>
+    <ul>
+        <li>Point addition: Combining two points.</li>
+        <li>Point doubling: Adding a point to itself.</li>
+        <li>Scalar multiplication: Repeated addition of a point.</li>
+    </ul>
+    <strong>Important:</strong> Q = kP represents scalar multiplication.
+</div>
+
+<div class="variant-example">
+    <h3>Worked Example</h3>
+    Suppose Q = 3P.
+
+    <p>Scalar multiplication means:</p>
+    <p><strong>Q = P + P + P</strong></p>
+
+    Similarly:
+    <ul>
+        <li>2P = P + P</li>
+        <li>3P = P + P + P</li>
+        <li>4P = P + P + P + P</li>
+    </ul>
+</div>
+
+<div class="variant-challenge">
+    <strong>Test Yourself:</strong>
+    If Q = 5P:
+    <ol>
+        <li>How many times is point P included in the repeated addition?</li>
+        <li>What mathematical operation is being performed?</li>
+        <li>What does k represent in Q = kP?</li>
+    </ol>
+</div>
+
+<hr>
+
+<h2>4. ECC Key Generation</h2>
+
+<ol>
+    <li>Select an elliptic curve and a base point G.</li>
+    <li>Select a random private key d.</li>
+    <li>Calculate the public key using scalar multiplication.</li>
+</ol>
+
+<div class="concept-box">
+    <p><strong>Private Key = d</strong></p>
+    <p><strong>Public Key = Q = dG</strong></p>
+</div>
+
+<p>
+    The private key must remain secret, while the public key
+    can be shared with others.
+</p>
+
+<div class="variant-hint">
+    <strong>Key Generation Tip:</strong>
+    <ul>
+        <li>G = Base point.</li>
+        <li>d = Private key.</li>
+        <li>Q = Public key.</li>
+    </ul>
+    The public key is calculated by multiplying the base point G
+    by the private key d.
+</div>
+
+<div class="variant-example">
+    <h3>Key Generation Flow</h3>
+    <ol>
+        <li>Select the elliptic curve and base point G.</li>
+        <li>Choose private key d.</li>
+        <li>Calculate Q = dG.</li>
+        <li>Use Q as the public key.</li>
+    </ol>
+    For example, if the private key is 3, the public key
+    is calculated as Q = 3G.
+</div>
+
+<div class="variant-challenge">
+    <strong>Think Carefully:</strong>
+    If the private key is d and the base point is G,
+    what mathematical operation produces the public key?
+    Why should d remain secret?
+</div>
+
+<hr>
+
+<h2>5. Elliptic Curve Discrete Logarithm Problem</h2>
+
+<div class="concept-box">
+    <p>
+        The Elliptic Curve Discrete Logarithm Problem (ECDLP)
+        is the mathematical problem on which the security of ECC is based.
+    </p>
+    <p>
+        Given a point P and another point Q = kP, it is computationally
+        difficult to determine the integer k when suitable secure
+        elliptic curve parameters are used.
+    </p>
+</div>
+
+<div class="variant-hint">
+    <strong>Important Exam Point:</strong>
+    ECDLP is the security basis of ECC.
+    Remember:
+    <ul>
+        <li>Known values: P and Q.</li>
+        <li>Unknown value: k.</li>
+        <li>Finding k is computationally difficult for suitable curves.</li>
+    </ul>
+</div>
+
+<div class="variant-example">
+    <strong>Simple Explanation:</strong>
+    Calculating Q from P and k is straightforward using scalar
+    multiplication. Finding the original k from P and Q is
+    computationally difficult for suitable secure curves.
+    This difference is the basis of ECC security.
+</div>
+
+<div class="variant-challenge">
+    <strong>Quick Challenge:</strong>
+    Given P and Q = kP:
+    <ol>
+        <li>Which values are known?</li>
+        <li>Which value is difficult to determine?</li>
+        <li>Which mathematical problem describes this difficulty?</li>
+    </ol>
+</div>
+
+<hr>
+
+<h2>6. Advantages of ECC</h2>
+
+<ul>
+    <li>Smaller key sizes for comparable security.</li>
+    <li>Lower memory and storage requirements.</li>
+    <li>Efficient performance in many applications.</li>
+    <li>Suitable for mobile and embedded devices.</li>
+    <li>Reduced communication overhead.</li>
+</ul>
+
+<div class="variant-hint">
+    <strong>Memory Tip:</strong>
+    Focus on these advantages:
+    smaller keys, less storage, lower communication overhead
+    and suitability for resource-constrained devices.
+</div>
+
+<div class="variant-example">
+    <strong>Practical Example:</strong>
+    A small embedded device may have limited memory and processing
+    power. ECC can help provide comparable security while using
+    smaller keys than traditional RSA configurations.
+</div>
+
+<div class="variant-challenge">
+    <strong>Apply Your Knowledge:</strong>
+    A developer is designing a security system for a device
+    with limited storage and processing resources.
+    Which ECC advantages would be particularly useful?
+    Explain your choice.
+</div>
+
+<hr>
+
+<h2>7. Applications of ECC</h2>
+
+<ul>
+    <li>Secure communication protocols.</li>
+    <li>Digital signatures.</li>
+    <li>Cryptocurrency systems.</li>
+    <li>Secure mobile communication.</li>
+    <li>Digital certificates and authentication.</li>
+</ul>
+
+<div class="variant-hint">
+    <strong>Remember:</strong>
+    ECC is especially useful where smaller keys, reduced storage
+    and lower communication overhead are important.
+</div>
+
+<div class="variant-example">
+    <strong>Application Example:</strong>
+    ECC can be used in digital signature systems to help
+    authenticate messages and verify their integrity.
+</div>
+
+<div class="variant-challenge">
+    <strong>Think:</strong>
+    Why might ECC be a suitable choice for secure communication
+    in mobile devices and cryptocurrency systems?
+</div>
+
+<hr>
+
+<h2>8. Digital Signatures</h2>
+
+<div class="concept-box">
+    <p>
+        A digital signature is a cryptographic technique used
+        to verify the authenticity and integrity of digital data.
+    </p>
+    <p>
+        It also provides evidence that a message was signed
+        using the corresponding private key.
+    </p>
+</div>
+
+<h3>Working of Digital Signatures</h3>
+
+<ol>
+    <li>The sender creates a hash of the message.</li>
+    <li>The sender generates a signature using their private key.</li>
+    <li>The message and digital signature are sent to the receiver.</li>
+    <li>The receiver verifies the signature using the sender's public key.</li>
+    <li>The receiver checks the message integrity.</li>
+</ol>
+
+<div class="variant-hint">
+    <strong>Exam Tip:</strong>
+    <ul>
+        <li>Signing → Sender's private key.</li>
+        <li>Verification → Sender's public key.</li>
+    </ul>
+    Do not confuse these with the keys used for message encryption.
+</div>
+
+<div class="variant-example">
+    <h3>Practical Example: Signing a Document</h3>
+    <ol>
+        <li>A sender prepares an electronic document.</li>
+        <li>The sender creates a hash of the document.</li>
+        <li>The sender signs the hash using their private key.</li>
+        <li>The receiver verifies the signature using the sender's public key.</li>
+        <li>The receiver checks whether the document has been modified.</li>
+    </ol>
+</div>
+
+<div class="variant-challenge">
+    <strong>Think About It:</strong>
+    Why does the receiver use the sender's public key to
+    verify a digital signature?
+    What would happen if the signed message were modified
+    before reaching the receiver?
+</div>
+
+<hr>
+
+<h2>9. Services Provided by Digital Signatures</h2>
+
+<div class="concept-box">
+    <h3>Authentication</h3>
+    <p>
+        Helps verify the identity of the message signer.
+    </p>
+
+    <h3>Integrity</h3>
+    <p>
+        Helps detect whether the signed message has been modified.
+    </p>
+
+    <h3>Non-repudiation</h3>
+    <p>
+        Provides evidence of signing that can help prevent
+        the signer from falsely denying the signature.
+    </p>
+</div>
+
+<div class="variant-hint">
+    <strong>Memory Tip:</strong>
+    The three important services are:
+    <ol>
+        <li>Authentication</li>
+        <li>Integrity</li>
+        <li>Non-repudiation</li>
+    </ol>
+</div>
+
+<div class="variant-example">
+    <strong>Example:</strong>
+    When a digitally signed document is received, verification
+    helps establish who signed it and whether its contents
+    have changed.
+</div>
+
+<div class="variant-challenge">
+    <strong>Check Your Understanding:</strong>
+    Does a digital signature primarily provide confidentiality,
+    or does it provide authentication, integrity and
+    non-repudiation?
+    Explain your answer.
+</div>
+
+<hr>
+
+<h2>10. ECC vs RSA</h2>
+
+<div style="overflow-x:auto;">
+    <table>
+        <thead>
+            <tr>
+                <th>ECC</th>
+                <th>RSA</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Based on elliptic curve mathematics.</td>
+                <td>Based on the integer factorization problem.</td>
+            </tr>
+
+            <tr>
+                <td>Uses smaller keys for comparable security.</td>
+                <td>Generally requires larger keys for comparable security.</td>
+            </tr>
+
+            <tr>
+                <td>Suitable for resource-constrained devices.</td>
+                <td>Requires more resources for comparable security levels.</td>
+            </tr>
+
+            <tr>
+                <td>Uses elliptic curve point operations.</td>
+                <td>Uses modular arithmetic operations.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="variant-hint">
+    <strong>Comparison Tip:</strong>
+    ECC → Elliptic curve mathematics.<br>
+    RSA → Integer factorization problem.<br>
+    ECC generally provides comparable security with smaller keys.
+</div>
+
+<div class="variant-example">
+    <strong>Remember the Difference:</strong>
+    Both are public key cryptography techniques, but they
+    use different mathematical foundations.
+    ECC is often preferred where smaller key sizes are important.
+</div>
+
+<div class="variant-challenge">
+    <strong>Quick Challenge:</strong>
+    Which technique generally provides comparable security
+    with smaller key sizes: ECC or RSA?
+    What mathematical foundation does each use?
+</div>
+
+<div class="concept-box">
+    <h3>Session Summary</h3>
+
+    <ul>
+        <li>ECC stands for Elliptic Curve Cryptography.</li>
+        <li>ECC is a public key cryptography technique.</li>
+        <li>Its security is based on ECDLP.</li>
+        <li>Scalar multiplication is represented by Q = kP.</li>
+        <li>The private key is a secret integer.</li>
+        <li>The public key is a point on the elliptic curve.</li>
+        <li>Digital signatures provide authentication, integrity and non-repudiation.</li>
+    </ul>
+</div>
+
+<hr>
+
+<h2>Session 3 Completed?</h2>
+
+<p>
+    You have completed the learning material for Session 3.
+    Proceed to the assessment to check your understanding.
+</p>
+
+<a href="{{ url_for('quiz_three') }}">
+    <button type="button">Proceed to Session 3 Assessment</button>
+</a>
+
+</div>
+
+</body>
+</html>
