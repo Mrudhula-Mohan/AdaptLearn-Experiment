@@ -161,6 +161,24 @@ def is_session_started(participant_id, session_number):
 
     return result is not None
 
+def is_session_completed(participant_id, session_number):
+
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT completion
+        FROM session_results
+        WHERE participant_id = ?
+        AND session_number = ?
+    """, (participant_id, session_number))
+
+    result = cursor.fetchone()
+
+    connection.close()
+
+    return result is not None and result["completion"] == 1
+
 def complete_learning_session(participant_id, session_number, answers, score, reward):
     import json
     from datetime import datetime, timezone

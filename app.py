@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, session, redirect, url_for
 from database import (
     get_connection, initialize_database, initialize_session_results_table,
     initialize_final_result_table, initialize_adaptive_columns,
-    initialize_model_storage_table, is_session_started, save_algorithm_model,
+    initialize_model_storage_table, is_session_completed, is_session_started, save_algorithm_model,
     load_algorithm_model,
     register_participant, start_learning_session, complete_learning_session,
     get_participant, get_participant_context, save_ui_selection
@@ -343,6 +343,8 @@ def quiz_one():
       return redirect(url_for("session_one"))
 
     if request.method == "GET":
+        if is_session_completed(participant_id, 1):
+           return redirect(url_for("session_two"))
 
         return render_template("quiz1.html")
 
@@ -400,8 +402,11 @@ def quiz_two():
       return redirect(url_for("session_two"))
 
     if request.method == "GET":
-        return render_template("quiz2.html")
 
+      if is_session_completed(participant_id, 2):
+        return redirect(url_for("session_three"))
+
+      return render_template("quiz2.html")
     correct_answers = {
         "q1": "b",
         "q2": "c",
@@ -457,7 +462,11 @@ def quiz_three():
         return redirect(url_for("session_three"))
 
     if request.method == "GET":
-        return render_template("quiz3.html")
+
+      if is_session_completed(participant_id, 3):
+        return redirect(url_for("session_four"))
+
+      return render_template("quiz3.html")
 
     correct_answers = {
         "q1": "b",
@@ -513,7 +522,11 @@ def quiz_four():
        return redirect(url_for("session_four")) 
 
     if request.method == "GET":
-        return render_template("quiz4.html")
+
+      if is_session_completed(participant_id, 4):
+        return redirect(url_for("final_quiz"))
+
+      return render_template("quiz4.html")
 
     correct_answers = {
         "q1": "b",
