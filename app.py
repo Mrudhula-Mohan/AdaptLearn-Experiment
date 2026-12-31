@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, session, redirect, url_for
 from database import (
     get_connection, initialize_database, initialize_session_results_table,
     initialize_final_result_table, initialize_adaptive_columns,
-    initialize_model_storage_table, save_algorithm_model,
+    initialize_model_storage_table, is_session_started, save_algorithm_model,
     load_algorithm_model,
     register_participant, start_learning_session, complete_learning_session,
     get_participant, get_participant_context, save_ui_selection
@@ -13,6 +13,7 @@ from algorithms.linucb import LinUCB
 from algorithms.linear_thompson import LinearThompsonSampling
 import json
 from threading import RLock
+import re
 
 load_dotenv()
 
@@ -45,6 +46,13 @@ thompson_model = LinearThompsonSampling(
     v=1.0
 )
 
+# Initialize database
+initialize_database()
+initialize_session_results_table()
+initialize_final_result_table()
+initialize_adaptive_columns()
+initialize_model_storage_table()
+
 
 # Load previously saved LinUCB model
 linucb_state = load_algorithm_model("LinUCB")
@@ -65,12 +73,6 @@ if thompson_state is not None:
 else:
     print("No saved Thompson Sampling model found. Starting fresh.")
 
-# Initialize database
-initialize_database()
-initialize_session_results_table()
-initialize_final_result_table()
-initialize_adaptive_columns()
-initialize_model_storage_table()
 
 def select_ui_variant(participant_id, session_number):
 
@@ -225,6 +227,8 @@ def register():
 
     if not name or not email or not roll_number_input:
         return "Please fill in all fields."
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+      return "Please enter a valid email address."
 
     try:
         roll_number = int(roll_number_input)
@@ -258,7 +262,8 @@ def session_one():
     participant_id = session["participant_id"]
 
     # Create the session record
-    start_learning_session(participant_id, 1)
+    if not start_learning_session(participant_id, 1):
+      return redirect(url_for("home"))
 
     # Select the UI variant using the assigned algorithm
     selected_variant = select_ui_variant(participant_id, 1)
@@ -277,7 +282,8 @@ def session_two():
 
     participant_id = session["participant_id"]
 
-    start_learning_session(participant_id, 2)
+    if not start_learning_session(participant_id, 2):
+      return redirect(url_for("session_one"))
 
     selected_variant = select_ui_variant(participant_id, 2)
 
@@ -295,7 +301,8 @@ def session_three():
 
     participant_id = session["participant_id"]
 
-    start_learning_session(participant_id, 3)
+    if not start_learning_session(participant_id, 3):
+      return redirect(url_for("session_two"))
 
     selected_variant = select_ui_variant(participant_id, 3)
 
@@ -313,8 +320,9 @@ def session_four():
 
     participant_id = session["participant_id"]
 
-    start_learning_session(participant_id, 4)
-
+    if not start_learning_session(participant_id, 4):
+       return redirect(url_for("session_three"))
+   
     selected_variant = select_ui_variant(participant_id, 4)
 
     return render_template(
@@ -330,6 +338,9 @@ def quiz_one():
         return redirect(url_for("home"))
 
     participant_id = session["participant_id"]
+
+    if not is_session_started(participant_id, 1):
+      return redirect(url_for("session_one"))
 
     if request.method == "GET":
 
@@ -385,6 +396,9 @@ def quiz_two():
 
     participant_id = session["participant_id"]
 
+    if not is_session_started(participant_id, 2):
+      return redirect(url_for("session_two"))
+
     if request.method == "GET":
         return render_template("quiz2.html")
 
@@ -439,6 +453,9 @@ def quiz_three():
 
     participant_id = session["participant_id"]
 
+    if not is_session_started(participant_id, 3):
+        return redirect(url_for("session_three"))
+
     if request.method == "GET":
         return render_template("quiz3.html")
 
@@ -491,6 +508,9 @@ def quiz_four():
         return redirect(url_for("home"))
 
     participant_id = session["participant_id"]
+
+    if not is_session_started(participant_id, 4):
+       return redirect(url_for("session_four")) 
 
     if request.method == "GET":
         return render_template("quiz4.html")

@@ -95,21 +95,75 @@ def initialize_adaptive_columns():
     connection.close()
 
 def start_learning_session(participant_id, session_number):
-      connection = get_connection()
-      cursor = connection.cursor()
 
-      cursor.execute("""
+    if session_number not in [1, 2, 3, 4]:
+        return False
+
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    # Verify participant exists
+    cursor.execute("""
+        SELECT id FROM participants
+        WHERE id = ?
+    """, (participant_id,))
+
+    participant = cursor.fetchone()
+
+    if participant is None:
+        connection.close()
+        return False
+
+    # Check whether all previous sessions are completed
+    if session_number > 1:
+
+        cursor.execute("""
+            SELECT COUNT(*) AS completed_count
+            FROM session_results
+            WHERE participant_id = ?
+            AND session_number < ?
+            AND completion = 1
+        """, (participant_id, session_number))
+
+        result = cursor.fetchone()
+
+        if result["completed_count"] != session_number - 1:
+            connection.close()
+            return False
+
+    # Create session record if it does not already exist
+    cursor.execute("""
         INSERT OR IGNORE INTO session_results
         (participant_id, session_number)
         VALUES (?, ?)
-      """, (participant_id, session_number))
+    """, (participant_id, session_number))
 
-      connection.commit()
-      connection.close()
+    connection.commit()
+    connection.close()
+
+    return True
+
+def is_session_started(participant_id, session_number):
+
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute("""
+        SELECT id
+        FROM session_results
+        WHERE participant_id = ?
+        AND session_number = ?
+    """, (participant_id, session_number))
+
+    result = cursor.fetchone()
+
+    connection.close()
+
+    return result is not None
 
 def complete_learning_session(participant_id, session_number, answers, score, reward):
     import json
-    from datetime import datetime
+    from datetime import datetime, timezone
 
     connection = get_connection()
     cursor = connection.cursor()
@@ -127,8 +181,16 @@ def complete_learning_session(participant_id, session_number, answers, score, re
         return False
 
     started_at = datetime.fromisoformat(result["started_at"])
-    completed_at = datetime.now()
-    duration_seconds = int((completed_at - started_at).total_seconds())
+
+    # SQLite CURRENT_TIMESTAMP stores UTC without timezone information.
+    if started_at.tzinfo is None:
+        started_at = started_at.replace(tzinfo=timezone.utc)
+
+    completed_at = datetime.now(timezone.utc)
+
+    duration_seconds = int(
+        (completed_at - started_at).total_seconds()
+    )
 
     cursor.execute("""
         UPDATE session_results
