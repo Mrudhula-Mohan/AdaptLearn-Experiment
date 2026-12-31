@@ -12,9 +12,23 @@
 <div class="container lesson-container variant-{{ ui_variant|default('concise') }}">
 
     <p>SESSION 3 OF 4</p>
-
     <h1>Elliptic Curve Cryptography and Digital Signatures</h1>
-
+    <div class="variant-indicator">
+    Current UI Variant:
+    <strong>
+        {% if ui_variant == "hint" %}
+            Hint-Based
+        {% elif ui_variant == "example" %}
+            Example-Driven
+        {% elif ui_variant == "concise" %}
+            Concise
+        {% elif ui_variant == "challenge" %}
+            Challenge-Oriented
+        {% else %}
+            {{ ui_variant|default('Not received') }}
+        {% endif %}
+    </strong>
+</div>
     <p>
         In this session, we will learn about Elliptic Curve Cryptography,
         its mathematical foundation, advantages and applications.

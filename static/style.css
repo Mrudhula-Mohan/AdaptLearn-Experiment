@@ -315,3 +315,13 @@ th {
         padding: 16px;
     }
 }
+
+.variant-indicator {
+    display: inline-block;
+    margin: 12px 0 20px;
+    padding: 8px 14px;
+    background-color: #eaf2ff;
+    color: #244a78;
+    border-radius: 8px;
+    font-size: 14px;
+}

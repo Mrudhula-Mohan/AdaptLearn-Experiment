@@ -62,7 +62,7 @@ if linucb_state is not None:
     print("LinUCB model loaded successfully.")
 else:
     print("No saved LinUCB model found. Starting fresh.")
-
+    save_algorithm_model("LinUCB", linucb_model.get_model_state())
 
 # Load previously saved Thompson Sampling model
 thompson_state = load_algorithm_model("Linear Thompson Sampling")
@@ -72,7 +72,10 @@ if thompson_state is not None:
     print("Linear Thompson Sampling model loaded successfully.")
 else:
     print("No saved Thompson Sampling model found. Starting fresh.")
-
+    save_algorithm_model(
+        "Linear Thompson Sampling",
+        thompson_model.get_model_state()
+    )
 
 def select_ui_variant(participant_id, session_number):
 
@@ -86,8 +89,8 @@ def select_ui_variant(participant_id, session_number):
         cursor.execute("""
             SELECT selected_ui_variant
             FROM session_results
-            WHERE participant_id = ?
-            AND session_number = ?
+            WHERE participant_id = %s
+            AND session_number = %s
         """, (participant_id, session_number))
 
         result = cursor.fetchone()
@@ -142,8 +145,8 @@ def update_algorithm_model(participant_id, session_number, reward):
         FROM participants p
         JOIN session_results sr
             ON p.id = sr.participant_id
-        WHERE p.id = ?
-        AND sr.session_number = ?
+        WHERE p.id = %s
+        AND sr.session_number = %s
     """, (participant_id, session_number))
 
     result = cursor.fetchone()
@@ -429,7 +432,7 @@ def quiz_two():
 
     for question in correct_answers:
         submitted_answers[question] = request.form.get(question)
-
+    
     # Validate all submitted answers
     if any(answer not in ["a", "b", "c", "d"]
            for answer in submitted_answers.values()):
@@ -595,7 +598,7 @@ def final_quiz():
     cursor.execute("""
         SELECT COUNT(*) AS completed_sessions
         FROM session_results
-        WHERE participant_id = ? AND completion = 1
+        WHERE participant_id = %s AND completion = 1
     """, (participant_id,))
 
     result = cursor.fetchone()
@@ -612,7 +615,7 @@ def final_quiz():
 
     cursor.execute("""
         SELECT id FROM final_results
-        WHERE participant_id = ?
+        WHERE participant_id = %s
     """, (participant_id,))
 
     existing_result = cursor.fetchone()
@@ -665,7 +668,7 @@ def final_quiz():
     cursor.execute("""
         INSERT INTO final_results
         (participant_id, answers, score, total_questions)
-        VALUES (?, ?, ?, ?)
+        VALUES (%s, %s, %s, %s)
     """, (
         participant_id,
         json.dumps(submitted_answers),
