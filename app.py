@@ -361,6 +361,16 @@ def quiz_one():
     for question in correct_answers:
         submitted_answers[question] = request.form.get(question)
 
+    # Validate submitted answers
+    valid_options = {"a", "b", "c", "d"}
+
+    if any(
+      answer not in valid_options
+      for answer in submitted_answers.values()
+    ):
+      return "Invalid or incomplete answers.", 400
+
+    # Calculate score
     score = 0
 
     for question, correct_answer in correct_answers.items():
