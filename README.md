@@ -1,27 +1,38 @@
-## Deployment and Experiment Summary
+## Deployment and Production Testing
 
 The AdaptLearn-Experiment application was deployed using Render with a PostgreSQL production database.
 
-### Production Deployment
+### Deployment Configuration
+
 - Hosting platform: Render
 - Application framework: Flask
 - Production server: Gunicorn
 - Database: PostgreSQL
 - Deployment branch: main
+- Gunicorn configured with a single worker to maintain consistency in the in-process model updates.
 
-### Experiment Participation and Data Collection
+### Deployment and Testing Activities
+
+- Configured the production PostgreSQL database.
+- Connected the Flask application to the production database using environment variables.
+- Configured Gunicorn for production deployment.
+- Verified application availability through the deployed URL.
+- Tested participant registration and assessment submissions.
+- Verified storage of participant information, learning session results and final assessment results.
+- Exported database tables into CSV files for research-data verification and analysis.
+- Verified the presence of LinUCB and Linear Thompson Sampling model records.
+
+### Experiment Participation
+
 - 76 participants registered on the application.
-- Participants were allocated equally between LinUCB and Linear Thompson Sampling, with 38 participants assigned to each algorithm.
+- 38 participants were assigned to LinUCB.
+- 38 participants were assigned to Linear Thompson Sampling.
 - 75 participants had at least one recorded learning-session submission.
 - 69 participants completed all four learning sessions.
 - 68 final assessment submissions were recorded.
-- A total of 286 learning-session records were stored.
 
-### Testing and Data Management
-- Tested participant registration and quiz submissions.
-- Verified storage of learning-session and final assessment results.
-- Verified the presence of both algorithm model states.
-- Exported PostgreSQL database tables into CSV files for research-data analysis.
-- Maintained a separate database backup.
+### Research Data Management
 
-Participant-level research data and database backups are maintained separately and are not included in this repository.
+The production database stores participant registrations, session results, final assessment results and algorithm model states.
+
+Database backups and CSV exports are maintained separately and are not committed to this repository to protect participant information.
