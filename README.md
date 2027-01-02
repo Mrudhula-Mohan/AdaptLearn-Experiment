@@ -36,3 +36,27 @@ The AdaptLearn-Experiment application was deployed using Render with a PostgreSQ
 The production database stores participant registrations, session results, final assessment results and algorithm model states.
 
 Database backups and CSV exports are maintained separately and are not committed to this repository to protect participant information.
+
+## Deployment Screenshots
+
+The following screenshots document the production deployment, database configuration, application testing and research-data export process.
+
+### 1. Production Deployment on Render
+
+![Render production deployment](screenshots/render-deployment.png)
+
+### 2. PostgreSQL Database Configuration
+
+![PostgreSQL database configuration](screenshots/database-setup.png)
+
+### 3. Participant Registration Interface
+
+![Participant registration page](screenshots/registration-page.png)
+
+### 4. Assessment Testing
+
+![Assessment testing interface](screenshots/assessment-testing.png)
+
+### 5. Research Data Export
+
+![Research data export](screenshots/data-export.png)
