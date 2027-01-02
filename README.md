@@ -53,10 +53,16 @@ The following screenshots document the production deployment, database configura
 
 ![Participant registration page](screenshots/registration-page.png)
 
-### 4. Assessment Testing
+### 4. Learning Session Interface
+
+The screenshot below shows the learning interface, including the session progress indicator, learning roadmap, instructional content and assigned UI variant.
+
+![Learning session interface](screenshots/learning-window.png)
+
+### 5. Assessment Testing
 
 ![Assessment testing interface](screenshots/assessment-testing.png)
 
-### 5. Research Data Export
+### 6. Research Data Export
 
 ![Research data export](screenshots/data-export.png)
